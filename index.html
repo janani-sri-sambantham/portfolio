@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janani Sri | Cloud & DevOps Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Montserrat', sans-serif; background: linear-gradient(120deg, #e0f7e9 0%, #f7fff7 100%); color: #1a3d2e; }
+        .code-font { font-family: 'Fira Code', monospace; }
+        .typing-effect::after { content: '|'; animation: blink 1s step-end infinite; }
+        @keyframes blink { from, to { opacity: 1; } 50% { opacity: 0; } }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -2px; left: 0; background: linear-gradient(to right, #34d399, #6ee7b7); transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #e0f2f1; }
+        ::-webkit-scrollbar-thumb { background: #a7f3d0; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6ee7b7; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+        .float-anim { animation: float 3s ease-in-out infinite; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in-up { animation: fadeInUp 1s cubic-bezier(.23,1.01,.32,1) both; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .animate-marquee { animation: marquee 22s linear infinite; will-change: transform; }
+        .card-hover { transition: transform 0.3s, box-shadow 0.3s; }
+        .card-hover:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 8px 32px 0 rgba(52,211,153,0.15); }
+        .section-title { letter-spacing: 0.08em; }
+        .graph-bg { background-image: repeating-linear-gradient(0deg, #86efac 0 1px, transparent 1px 20px), repeating-linear-gradient(90deg, #86efac 0 1px, transparent 1px 20px); }
+        
+        /* 3D Card Stack Home Animation Styles */
+        @keyframes icon-bounce { 
+            0%, 100% { transform: translateY(0) scale(1); } 
+            50% { transform: translateY(-15px) scale(1.1); } 
+        }
+        @keyframes card-float-1 { 
+            0%, 100% { transform: translateY(0) rotate(-8deg) translateZ(0); } 
+            50% { transform: translateY(-20px) rotate(-6deg) translateZ(20px); } 
+        }
+        @keyframes card-float-2 { 
+            0%, 100% { transform: translateY(0) rotate(5deg) translateZ(0); } 
+            50% { transform: translateY(-15px) rotate(7deg) translateZ(15px); } 
+        }
+        @keyframes card-float-3 { 
+            0%, 100% { transform: translateY(0) rotate(-3deg) translateZ(0); } 
+            50% { transform: translateY(-10px) rotate(-1deg) translateZ(10px); } 
+        }
+        @keyframes shimmer { 
+            0% { background-position: -200% 0; } 
+            100% { background-position: 200% 0; } 
+        }
+        @keyframes rotate-3d {
+            0% { transform: rotateY(0deg) rotateX(5deg); }
+            50% { transform: rotateY(10deg) rotateX(-5deg); }
+            100% { transform: rotateY(0deg) rotateX(5deg); }
+        }
+        @keyframes blob-morph {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(0deg); }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: rotate(180deg); }
+        }
+        .perspective-container { perspective: 1000px; }
+        .card-3d { 
+            transform-style: preserve-3d; 
+            transition: transform 0.5s ease;
+        }
+        .card-3d:hover { transform: rotateY(10deg) rotateX(-5deg) scale(1.05); }
+        .stack-card { 
+            position: absolute; 
+            width: 200px; 
+            height: 260px; 
+            border-radius: 20px; 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15); 
+        }
+        .sc-1 { 
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%); 
+            animation: card-float-1 5s ease-in-out infinite; 
+            z-index: 1;
+        }
+        .sc-2 { 
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); 
+            animation: card-float-2 5s ease-in-out infinite 0.5s; 
+            z-index: 2;
+        }
+        .sc-3 { 
+            background: linear-gradient(135deg, #86efac 0%, #4ade80 100%); 
+            animation: card-float-3 5s ease-in-out infinite 1s; 
+            z-index: 3;
+        }
+        .shimmer-effect {
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+        .blob-bg {
+            position: absolute;
+            background: rgba(255,255,255,0.1);
+            animation: blob-morph 10s ease-in-out infinite;
+        }
+
+        /* 3D Rotating Cube for Certifications */
+        .perspective-1000 { perspective: 1000px; }
+        .cube-container {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate-cube 20s infinite linear;
+        }
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        .cube-container:hover .cube {
+            transform: rotateY(-90deg) rotateX(90deg);
+        }
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+        }
+        .cert-text {
+            font-weight: 600;
+            color: #1a3d2e;
+            text-align: center;
+            padding: 0 10px;
+            font-size: 14px;
+        }
+        .face.front  { transform: rotateY(0deg) translateZ(100px); }
+        .face.back   { transform: rotateY(180deg) translateZ(100px); }
+        .face.right  { transform: rotateY(90deg) translateZ(100px); }
+        .face.left   { transform: rotateY(-90deg) translateZ(100px); }
+        .face.top    { transform: rotateX(90deg) translateZ(100px); }
+        .face.bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+        @keyframes rotate {
+            0% { transform: rotateX(0) rotateY(0); }
+            25% { transform: rotateX(180deg) rotateY(0); }
+            50% { transform: rotateX(180deg) rotateY(180deg); }
+            75% { transform: rotateX(0) rotateY(180deg); }
+            100% { transform: rotateX(0) rotateY(0); }
+        }
+        @keyframes rotate-cube {
+            from { transform: rotateY(0deg) rotateX(0deg); }
+            to { transform: rotateY(360deg) rotateX(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-green-600">Janani Sri</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-gray-700 hover:text-green-600 transition">Home</a>
+                <a href="#about" class="nav-link text-gray-700 hover:text-green-600 transition">About</a>
+                <a href="#experience" class="nav-link text-gray-700 hover:text-green-600 transition">Experience</a>
+                <a href="#skills" class="nav-link text-gray-700 hover:text-green-600 transition">Skills</a>
+                <a href="#coding" class="nav-link text-gray-700 hover:text-green-600 transition">Coding</a>
+                <a href="#projects" class="nav-link text-gray-700 hover:text-green-600 transition">Projects</a>
+                <a href="#contact" class="nav-link text-gray-700 hover:text-green-600 transition">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="https://linkedin.com/in/jananisri2001" target="_blank" class="hover:opacity-80 transition"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-original.svg" class="h-6 w-6" alt="LinkedIn"/></a>
+                <a href="https://github.com/janani-art" target="_blank" class="hover:opacity-80 transition"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" class="h-6 w-6" alt="GitHub"/></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section - 3D Card Stack -->
+    <section id="home" class="min-h-screen flex items-center relative overflow-hidden">
+        <!-- Split Background -->
+        <div class="absolute inset-0 flex">
+            <div class="w-1/2 bg-white"></div>
+            <div class="w-1/2 bg-gradient-to-br from-emerald-500 via-green-500 to-teal-600 relative overflow-hidden">
+                <!-- Blob Backgrounds -->
+                <div class="blob-bg w-96 h-96 top-0 right-0 opacity-20"></div>
+                <div class="blob-bg w-64 h-64 bottom-10 left-10 opacity-15" style="animation-delay: 5s;"></div>
+                
+                <!-- Shimmer Overlay -->
+                <div class="absolute inset-0 shimmer-effect opacity-30"></div>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <!-- Left Side Content -->
+                <div class="md:w-1/2 pr-8 text-left fade-in-up">
+                    <p class="text-green-500 text-xs font-semibold tracking-widest uppercase mb-3">Welcome to my portfolio</p>
+                    <h1 class="text-3xl md:text-4xl font-light text-gray-800 mb-2">Hello, I'm</h1>
+                    <h2 class="text-4xl md:text-5xl font-bold text-green-600 mb-4">Janani Sri</h2>
+                    <div class="w-16 h-1 bg-green-500 mb-4"></div>
+                    <p class="text-gray-600 text-sm mb-6 leading-relaxed">
+                        A passionate Cloud & DevOps Engineer crafting scalable infrastructure and automating the future at Accenture.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#about" class="px-5 py-2 bg-green-600 text-white text-sm rounded hover:bg-green-700 transition transform hover:-translate-y-1 hover:shadow-lg">
+                            Explore My Work
+                        </a>
+                        <a href="#contact" class="px-5 py-2 text-green-600 text-sm border border-green-600 rounded hover:bg-green-50 transition transform hover:-translate-y-1">
+                            Get In Touch
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Right Side - 3D Card Stack -->
+                <div class="md:w-1/2 flex justify-center mt-8 md:mt-0">
+                    <div class="relative perspective-container" style="width: 360px; height: 400px;">
+                        <!-- Stacked Cards -->
+                        <div class="stack-card sc-1" style="top: 60px; left: 20px;"></div>
+                        <div class="stack-card sc-2" style="top: 40px; left: 60px;"></div>
+                        <div class="stack-card sc-3" style="top: 20px; left: 100px;"></div>
+                        
+                        <!-- Main Profile Card -->
+                        <div class="absolute card-3d" style="top: 0; left: 80px; z-index: 10;">
+                            <div class="w-52 bg-white rounded-3xl p-5 shadow-2xl" style="animation: rotate-3d 6s ease-in-out infinite;">
+                                <div class="w-full h-44 rounded-2xl overflow-hidden mb-4">
+                                    <img src="janani.png" alt="Janani Sri" class="w-full h-full object-cover" />
+                                </div>
+                                <h3 class="text-lg font-bold text-gray-800 text-center">Janani Sri</h3>
+                                <p class="text-xs text-green-600 text-center mb-3">Cloud & DevOps Engineer</p>
+                                <div class="flex justify-center gap-3">
+                                    <a href="https://linkedin.com/in/jananisri2001" target="_blank" class="w-8 h-8 rounded-full bg-green-50 flex items-center justify-center text-green-600 hover:bg-green-100 transition"><i class="fab fa-linkedin text-sm"></i></a>
+                                    <a href="https://github.com/janani-art" target="_blank" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-700 hover:bg-gray-100 transition"><i class="fab fa-github text-sm"></i></a>
+                                    <a href="mailto:jananisrisambantham@gmail.com" class="w-8 h-8 rounded-full bg-green-50 flex items-center justify-center text-green-600 hover:bg-green-100 transition"><i class="fas fa-envelope text-sm"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section - Minimal Design -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center gap-10">
+                    <!-- Profile Side -->
+                    <div class="md:w-1/3 text-center">
+                        <div class="relative inline-block">
+                            <div class="w-36 h-36 rounded-full overflow-hidden mx-auto border-4 border-green-100 shadow-lg">
+                                <img src="janani.png" alt="Janani Sri" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="absolute -bottom-2 -right-2 w-10 h-10 bg-green-500 rounded-full flex items-center justify-center shadow-md">
+                                <i class="fas fa-cloud text-white text-sm"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mt-4">Janani Sri</h3>
+                        <p class="text-green-600 text-sm">Cloud & DevOps Engineer</p>
+                        <p class="text-gray-400 text-xs mt-1">@ Accenture</p>
+                    </div>
+                    
+                    <!-- Content Side -->
+                    <div class="md:w-2/3">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">About Me</h2>
+                        <div class="w-12 h-1 bg-green-500 mb-4"></div>
+                        <p class="text-gray-600 text-sm mb-6 leading-relaxed">
+                            Dedicated to transforming how organizations deploy and manage cloud infrastructure. With a focus on automation and reliability, I help teams achieve faster, safer deployments while maintaining the highest standards of operational excellence.
+                        </p>
+                        
+                        <!-- Stats Grid -->
+                        <div class="grid grid-cols-4 gap-3">
+                            <div class="text-center p-3 rounded-lg bg-green-50 hover:bg-green-100 transition">
+                                <div class="text-xl font-bold text-green-600">99.9%</div>
+                                <div class="text-gray-500 text-[10px] uppercase tracking-wide">Success</div>
+                            </div>
+                            <div class="text-center p-3 rounded-lg bg-green-50 hover:bg-green-100 transition">
+                                <div class="text-xl font-bold text-green-600">1800+</div>
+                                <div class="text-gray-500 text-[10px] uppercase tracking-wide">Servers</div>
+                            </div>
+                            <div class="text-center p-3 rounded-lg bg-green-50 hover:bg-green-100 transition">
+                                <div class="text-xl font-bold text-green-600">5+</div>
+                                <div class="text-gray-500 text-[10px] uppercase tracking-wide">Migrations</div>
+                            </div>
+                            <div class="text-center p-3 rounded-lg bg-green-50 hover:bg-green-100 transition">
+                                <div class="text-xl font-bold text-green-600">15+</div>
+                                <div class="text-gray-500 text-[10px] uppercase tracking-wide">Dashboards</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= EXPERIENCE: GLASSMORPHISM TIMELINE ======================= -->
+    <section id="experience" class="py-12 relative overflow-hidden" style="background: linear-gradient(135deg, #065f46 0%, #10b981 50%, #34d399 100%);">
+        <style>
+            /* Glassmorphism */
+            .glass-card { background: rgba(255,255,255,0.15); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.3); }
+            .glass-card:hover { background: rgba(255,255,255,0.25); transform: translateX(5px); }
+            @keyframes float-slow { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-15px) rotate(3deg); } }
+            .float-blob { animation: float-slow 6s ease-in-out infinite; }
+            .timeline-dot { transition: all 0.3s; }
+            .glass-card:hover + .timeline-dot, .glass-card:hover .timeline-dot { transform: scale(1.3); box-shadow: 0 0 15px rgba(255,255,255,0.8); }
+        </style>
+        <!-- Floating Blobs -->
+        <div class="absolute top-10 left-10 w-20 h-20 bg-white/10 rounded-full float-blob" style="animation-delay: 0s;"></div>
+        <div class="absolute bottom-16 right-16 w-28 h-28 bg-white/10 rounded-full float-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/4 w-16 h-16 bg-white/10 rounded-full float-blob" style="animation-delay: 4s;"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex justify-center items-center gap-3 mb-1">
+                <h2 class="text-2xl font-bold text-white">Professional Experience</h2>
+                <span class="bg-white/20 backdrop-blur-sm border border-white/30 text-white px-3 py-1 rounded-full text-sm font-bold">3+ Years</span>
+            </div>
+            <p class="text-center text-green-100 text-sm mb-6">A journey through innovation</p>
+            <div class="max-w-2xl mx-auto relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-5 top-0 bottom-0 w-0.5 bg-white/30 rounded-full"></div>
+                <!-- Accenture -->
+                <div class="flex items-start mb-6 group">
+                    <div class="relative z-10 mr-4">
+                        <div class="timeline-dot w-10 h-10 rounded-full bg-white shadow-lg flex items-center justify-center">
+                            <img src="https://cdn.brandfetch.io/id44tJQbVE/theme/dark/logo.svg?c=1bxid64Mup7aczewSAYMX&t=1667564496635" alt="Accenture" class="h-6 w-auto"/>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 flex-1 transition-all duration-500 cursor-pointer">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Accenture</h3>
+                                <p class="text-green-100 text-xs">Cloud & DevOps Engineer</p>
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="bg-white/20 px-2 py-0.5 rounded-full text-xs text-white">Jan 2025 - Present</span>
+                                <span class="bg-white/15 backdrop-blur-sm border border-white/20 px-2 py-0.5 rounded-full text-[10px] text-white/90 font-medium">~1 Year</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 mt-2">
+                            <div class="text-center"><div class="text-sm font-bold text-white">99.9%</div><div class="text-[10px] text-green-100">Success</div></div>
+                            <div class="text-center"><div class="text-sm font-bold text-white">100+</div><div class="text-[10px] text-green-100">VMs</div></div>
+                            <div class="text-center"><div class="text-sm font-bold text-white">5+</div><div class="text-[10px] text-green-100">Migrations</div></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- TCS -->
+                <div class="flex items-start group">
+                    <div class="relative z-10 mr-4">
+                        <div class="timeline-dot w-10 h-10 rounded-full bg-white shadow-lg flex items-center justify-center overflow-hidden">
+                            <img src="https://cdn.brandfetch.io/idK2mWG2SJ/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1759053240417" alt="TCS" class="h-10 w-10 object-cover"/>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 flex-1 transition-all duration-500 cursor-pointer">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">TCS</h3>
+                                <p class="text-green-100 text-xs">DevOps Engineer</p>
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="bg-white/20 px-2 py-0.5 rounded-full text-xs text-white">Jun 2022 - Dec 2024</span>
+                                <span class="bg-white/15 backdrop-blur-sm border border-white/20 px-2 py-0.5 rounded-full text-[10px] text-white/90 font-medium">2.5 Years</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 mt-2">
+                            <div class="text-center"><div class="text-sm font-bold text-white">CI/CD</div><div class="text-[10px] text-green-100">Pipelines</div></div>
+                            <div class="text-center"><div class="text-sm font-bold text-white">K8s</div><div class="text-[10px] text-green-100">Deploy</div></div>
+                            <div class="text-center"><div class="text-sm font-bold text-white">IaC</div><div class="text-[10px] text-green-100">Terraform</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= SKILLS: FLOATING ORBIT WITH CONTENT ======================= -->
+    <section id="skills" class="py-12 bg-gray-900 relative overflow-hidden flex items-center">
+        <style>
+            /* Floating particles background */
+            @keyframes float-particle { 
+                0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; } 
+                50% { transform: translateY(-30px) translateX(15px); opacity: 0.8; } 
+            }
+            .particle { position: absolute; width: 4px; height: 4px; background: #10b981; border-radius: 50%; animation: float-particle 4s ease-in-out infinite; }
+            
+            /* Orbit animations - scaled down */
+            @keyframes orbit1 { 0% { transform: rotate(0deg) translateX(90px) rotate(0deg); } 100% { transform: rotate(360deg) translateX(90px) rotate(-360deg); } }
+            @keyframes orbit2 { 0% { transform: rotate(0deg) translateX(140px) rotate(0deg); } 100% { transform: rotate(-360deg) translateX(140px) rotate(360deg); } }
+            @keyframes orbit3 { 0% { transform: rotate(0deg) translateX(190px) rotate(0deg); } 100% { transform: rotate(360deg) translateX(190px) rotate(-360deg); } }
+            @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(16,185,129,0.4), 0 0 60px rgba(16,185,129,0.2); } 50% { box-shadow: 0 0 40px rgba(52,211,153,0.8), 0 0 80px rgba(52,211,153,0.4); } }
+            @keyframes breathe { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.05); } }
+            @keyframes text-glow { 0%, 100% { text-shadow: 0 0 10px rgba(16,185,129,0.5); } 50% { text-shadow: 0 0 20px rgba(52,211,153,0.8), 0 0 40px rgba(52,211,153,0.4); } }
+            @keyframes line-grow { from { width: 0; } to { width: 60px; } }
+            @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+            @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+            @keyframes countUp { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+            
+            .orbit-container-small { position: relative; width: 420px; height: 420px; }
+            .orbit-ring { position: absolute; border: 1px dashed rgba(16,185,129,0.25); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+            .orbit-ring-1 { width: 180px; height: 180px; }
+            .orbit-ring-2 { width: 280px; height: 280px; }
+            .orbit-ring-3 { width: 380px; height: 380px; }
+            .center-icon { 
+                position: absolute; top: 50%; left: 50%; 
+                transform: translate(-50%, -50%); 
+                width: 70px; height: 70px; 
+                background: linear-gradient(135deg, #10b981, #34d399); 
+                border-radius: 50%; 
+                display: flex; align-items: center; justify-content: center; 
+                animation: pulse-glow 2s ease-in-out infinite, breathe 3s ease-in-out infinite; 
+                z-index: 10; 
+            }
+            .orbit-item { 
+                position: absolute; top: 50%; left: 50%; 
+                width: 44px; height: 44px; margin: -22px; 
+                background: rgba(255,255,255,0.08); 
+                backdrop-filter: blur(8px); 
+                border-radius: 50%; 
+                display: flex; align-items: center; justify-content: center; 
+                transition: all 0.3s; 
+                border: 1px solid rgba(16,185,129,0.3); 
+            }
+            .orbit-item:hover { 
+                background: rgba(255,255,255,0.25); 
+                transform: scale(1.4) !important; 
+                box-shadow: 0 0 30px rgba(16,185,129,0.9); 
+                z-index: 20; 
+            }
+            .orbit-item img { width: 26px; height: 26px; }
+            .o1 { animation: orbit1 18s linear infinite; }
+            .o2 { animation: orbit1 18s linear infinite; animation-delay: -4.5s; }
+            .o3 { animation: orbit1 18s linear infinite; animation-delay: -9s; }
+            .o4 { animation: orbit1 18s linear infinite; animation-delay: -13.5s; }
+            .o5 { animation: orbit2 24s linear infinite; }
+            .o6 { animation: orbit2 24s linear infinite; animation-delay: -4.8s; }
+            .o7 { animation: orbit2 24s linear infinite; animation-delay: -9.6s; }
+            .o8 { animation: orbit2 24s linear infinite; animation-delay: -14.4s; }
+            .o9 { animation: orbit2 24s linear infinite; animation-delay: -19.2s; }
+            .o10 { animation: orbit3 30s linear infinite; }
+            .o11 { animation: orbit3 30s linear infinite; animation-delay: -7.5s; }
+            .o12 { animation: orbit3 30s linear infinite; animation-delay: -15s; }
+            .o13 { animation: orbit3 30s linear infinite; animation-delay: -22.5s; }
+            
+            /* Left content styles */
+            .skill-category { 
+                background: rgba(16,185,129,0.08); 
+                border-left: 2px solid #10b981; 
+                padding: 10px 14px; 
+                margin-bottom: 10px; 
+                border-radius: 0 8px 8px 0;
+                transition: all 0.4s ease;
+            }
+            .skill-category:hover { 
+                background: rgba(16,185,129,0.15); 
+                transform: translateX(6px);
+                box-shadow: 0 4px 20px rgba(16,185,129,0.2);
+            }
+            .stat-card {
+                background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(52,211,153,0.08));
+                border: 1px solid rgba(16,185,129,0.3);
+                border-radius: 10px;
+                padding: 12px;
+                text-align: center;
+                transition: all 0.4s ease;
+            }
+            .stat-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 30px rgba(16,185,129,0.3);
+                border-color: rgba(52,211,153,0.6);
+            }
+            .glow-text { animation: text-glow 2s ease-in-out infinite; }
+            .accent-line { 
+                width: 40px; height: 2px; 
+                background: linear-gradient(90deg, #10b981, #34d399); 
+                border-radius: 2px;
+                animation: line-grow 1s ease-out;
+            }
+            .fade-in-left { animation: fadeInLeft 0.8s ease-out forwards; }
+            .fade-in-up-delay { animation: fadeInUp 0.8s ease-out forwards; }
+        </style>
+        
+        <!-- Floating Particles Background -->
+        <div class="particle" style="top: 10%; left: 5%; animation-delay: 0s;"></div>
+        <div class="particle" style="top: 20%; left: 15%; animation-delay: 1s;"></div>
+        <div class="particle" style="top: 60%; left: 8%; animation-delay: 2s;"></div>
+        <div class="particle" style="top: 80%; left: 20%; animation-delay: 0.5s;"></div>
+        <div class="particle" style="top: 30%; right: 10%; animation-delay: 1.5s;"></div>
+        <div class="particle" style="top: 70%; right: 15%; animation-delay: 2.5s;"></div>
+        <div class="particle" style="top: 15%; right: 25%; animation-delay: 3s;"></div>
+        <div class="particle" style="top: 85%; left: 40%; animation-delay: 0.8s;"></div>
+        
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-r from-gray-900 via-gray-900/95 to-transparent z-0"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                
+                <!-- Left Content -->
+                <div class="lg:w-1/2 fade-in-left">
+                    <!-- Section Header -->
+                    <div class="mb-5">
+                        <p class="text-green-400 text-xs font-semibold tracking-widest uppercase mb-1">What I Work With</p>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white mb-2 glow-text">Skills & Tools</h2>
+                        <div class="accent-line"></div>
+                    </div>
+                    
+                    <!-- Inspirational Quote -->
+                    <div class="mb-5 pl-3 border-l-2 border-green-500/50">
+                        <p class="text-green-100/80 italic text-sm">"Automate everything, fail fast, learn faster."</p>
+                    </div>
+                    
+                    <!-- Skill Categories -->
+                    <div class="space-y-2 mb-5">
+                        <div class="skill-category">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-cloud text-green-400 text-sm"></i>
+                                <h3 class="text-white font-bold text-sm">Cloud & Infrastructure</h3>
+                            </div>
+                            <p class="text-green-100/70 text-xs">AWS • Azure • Terraform • CloudFormation • Migration Strategies</p>
+                        </div>
+                        
+                        <div class="skill-category">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-cogs text-green-400 text-sm"></i>
+                                <h3 class="text-white font-bold text-sm">DevOps & Containers</h3>
+                            </div>
+                            <p class="text-green-100/70 text-xs">CI/CD • Jenkins • Docker • Kubernetes • Ansible • GitHub Actions</p>
+                        </div>
+                        
+                        <div class="skill-category">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-chart-line text-green-400 text-sm"></i>
+                                <h3 class="text-white font-bold text-sm">Monitoring & Observability</h3>
+                            </div>
+                            <p class="text-green-100/70 text-xs">Grafana • Prometheus • CloudWatch • Log Analytics</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Row -->
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="stat-card">
+                            <div class="text-xl font-bold text-green-400 mb-0">13+</div>
+                            <div class="text-green-100/60 text-[10px] uppercase tracking-wider">Technologies</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="text-xl font-bold text-green-400 mb-0">3+</div>
+                            <div class="text-green-100/60 text-[10px] uppercase tracking-wider">Certifications</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="text-xl font-bold text-green-400 mb-0">∞</div>
+                            <div class="text-green-100/60 text-[10px] uppercase tracking-wider">Passion</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side: Floating Orbit -->
+                <div class="lg:w-1/2 flex justify-center items-center">
+                    <div class="orbit-container-small">
+                        <div class="orbit-ring orbit-ring-1"></div>
+                        <div class="orbit-ring orbit-ring-2"></div>
+                        <div class="orbit-ring orbit-ring-3"></div>
+                        <div class="center-icon"><i class="fas fa-cloud text-white text-2xl"></i></div>
+                        <!-- Inner Orbit -->
+                        <div class="orbit-item o1" title="AWS"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="AWS"/></div>
+                        <div class="orbit-item o2" title="Linux"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="Linux"/></div>
+                        <div class="orbit-item o3" title="Docker"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original-wordmark.svg" alt="Docker"/></div>
+                        <div class="orbit-item o4" title="Kubernetes"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-original.svg" alt="Kubernetes"/></div>
+                        <!-- Middle Orbit -->
+                        <div class="orbit-item o5" title="Jenkins"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg" alt="Jenkins"/></div>
+                        <div class="orbit-item o6" title="Terraform"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/terraform/terraform-original.svg" alt="Terraform"/></div>
+                        <div class="orbit-item o7" title="Ansible"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ansible/ansible-original.svg" alt="Ansible"/></div>
+                        <div class="orbit-item o8" title="Azure"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg" alt="Azure"/></div>
+                        <div class="orbit-item o9" title="GitHub"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub"/></div>
+                        <!-- Outer Orbit -->
+                        <div class="orbit-item o10" title="Grafana"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/grafana/grafana-original.svg" alt="Grafana"/></div>
+                        <div class="orbit-item o11" title="Prometheus"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prometheus/prometheus-original.svg" alt="Prometheus"/></div>
+                        <div class="orbit-item o12" title="Python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python"/></div>
+                        <div class="orbit-item o13" title="VSCode"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="VSCode"/></div>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- Certifications Banner -->
+            <div class="mt-6 bg-gradient-to-r from-green-500/10 via-green-400/5 to-transparent rounded-xl p-4 border border-green-500/20">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center">
+                            <i class="fas fa-certificate text-green-400 text-sm"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-bold text-sm">Certified & Verified</h3>
+                            <p class="text-green-100/60 text-xs">Industry-recognized certifications</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <span class="px-3 py-1 bg-gray-800 border border-green-500/30 rounded-full text-green-400 text-xs font-medium hover:bg-green-500/20 transition cursor-default">
+                            <i class="fab fa-aws mr-1"></i>AWS Solutions Architect
+                        </span>
+                        <span class="px-3 py-1 bg-gray-800 border border-green-500/30 rounded-full text-green-400 text-xs font-medium hover:bg-green-500/20 transition cursor-default">
+                            <i class="fas fa-dharmachakra mr-1"></i>CKA (Kubernetes)
+                        </span>
+                        <span class="px-3 py-1 bg-gray-800 border border-green-500/30 rounded-full text-green-400 text-xs font-medium hover:bg-green-500/20 transition cursor-default">
+                            <i class="fas fa-code-branch mr-1"></i>Terraform Associate
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cloud Certifications Showcase -->
+    <section id="certifications" class="py-16 bg-gray-50 overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <!-- Left Content -->
+                <div class="w-full md:w-1/2 space-y-6">
+                    <div class="inline-block px-3 py-1 bg-green-100 text-green-600 rounded-full text-xs font-semibold tracking-wide uppercase mb-2">
+                        <i class="fas fa-certificate mr-1"></i> Professional Credentials
+                    </div>
+                    <h2 class="text-4xl font-bold text-gray-800 leading-tight">
+                        Mastering the <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-blue-500">Cloud Ecosystem</span>
+                    </h2>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        Continuous learning is the engine of innovation. I've dedicated my journey to mastering industry-standard tools and platforms to build resilient, scalable, and secure infrastructure.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                        <div class="flex items-center gap-3 p-3 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600">
+                                <i class="fab fa-aws"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">AWS Architect</h4>
+                                <p class="text-xs text-gray-500">Associate Level</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                                <i class="fab fa-docker"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Docker Certified</h4>
+                                <p class="text-xs text-gray-500">Associate</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Kubernetes</h4>
+                                <p class="text-xs text-gray-500">Administrator (CKA)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center text-sky-600">
+                                <i class="fab fa-microsoft"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Azure</h4>
+                                <p class="text-xs text-gray-500">Fundamentals</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content: 3D Cube -->
+                <div class="w-full md:w-1/2 flex justify-center items-center h-96 perspective-1000">
+                    <div class="cube-container">
+                        <div class="cube">
+                            <div class="face front">
+                                <i class="fab fa-aws text-6xl text-yellow-500 mb-2"></i>
+                                <p class="cert-text">AWS Solutions Architect</p>
+                                <div class="mt-2 px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-[10px] font-bold">VALIDATED</div>
+                            </div>
+                            <div class="face back">
+                                <i class="fab fa-docker text-6xl text-blue-500 mb-2"></i>
+                                <p class="cert-text">Certified Docker Associate</p>
+                                <div class="mt-2 px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-[10px] font-bold">VALIDATED</div>
+                            </div>
+                            <div class="face right">
+                                <i class="fas fa-cogs text-6xl text-gray-600 mb-2"></i>
+                                <p class="cert-text">Certified Kubernetes Administrator</p>
+                                <div class="mt-2 px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-[10px] font-bold">VALIDATED</div>
+                            </div>
+                            <div class="face left">
+                                <i class="fab fa-microsoft text-6xl text-blue-400 mb-2"></i>
+                                <p class="cert-text">Azure Fundamentals</p>
+                                <div class="mt-2 px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-[10px] font-bold">VALIDATED</div>
+                            </div>
+                            <div class="face top">
+                                <i class="fas fa-shield-alt text-6xl text-green-500 mb-2"></i>
+                                <p class="cert-text">Security Specialty</p>
+                                <div class="mt-2 px-3 py-1 bg-green-100 text-green-700 rounded-full text-[10px] font-bold">VALIDATED</div>
+                            </div>
+                            <div class="face bottom">
+                                <i class="fas fa-network-wired text-6xl text-indigo-500 mb-2"></i>
+                                <p class="cert-text">Advanced Networking</p>
+                                <div class="mt-2 px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-[10px] font-bold">VALIDATED</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects & Connect Section - Combined -->
+    <section id="projects" class="py-10 bg-white relative overflow-hidden">
+        <style>
+            /* Project Card Animations */
+            .project-card {
+                position: relative;
+                transition: all 0.3s ease;
+            }
+            .project-card::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 0;
+                height: 100%;
+                width: 2px;
+                background: linear-gradient(to bottom, #10b981, #34d399);
+                transform: scaleY(0);
+                transition: transform 0.3s ease;
+            }
+            .project-card:hover::before {
+                transform: scaleY(1);
+            }
+            .project-card:hover {
+                transform: translateX(4px);
+                background: #f0fdf4;
+            }
+            .project-number {
+                font-size: 1.2rem;
+                font-weight: 800;
+                color: #d1fae5;
+                transition: all 0.3s ease;
+            }
+            .project-card:hover .project-number {
+                color: #10b981;
+            }
+            .tech-pill {
+                transition: all 0.2s ease;
+            }
+            .project-card:hover .tech-pill {
+                background: #10b981;
+                color: white;
+            }
+            /* Badge animations */
+            @keyframes shimmer-badge {
+                0% { background-position: -200% 0; }
+                100% { background-position: 200% 0; }
+            }
+            .badge-card {
+                transition: all 0.3s ease;
+            }
+            .badge-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            .shimmer-effect {
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+                background-size: 200% 100%;
+                animation: shimmer-badge 2s infinite;
+            }
+        </style>
+        
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-8 max-w-5xl mx-auto">
+                
+                <!-- Left: Featured Projects -->
+                <div class="lg:w-3/5">
+                    <div class="mb-4">
+                        <h2 class="text-xl font-bold text-gray-800 mb-1">Featured Projects</h2>
+                        <p class="text-gray-500 text-xs">Real-world impact through cloud innovation</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <!-- Project 1 -->
+                        <div class="project-card bg-white rounded-lg p-3 border border-gray-100 group">
+                            <div class="flex items-start gap-2">
+                                <div class="project-number">01</div>
+                                <div class="flex-1">
+                                    <h3 class="text-xs font-bold text-gray-800 group-hover:text-green-600 transition-colors">Cloud Migration</h3>
+                                    <p class="text-gray-500 text-[10px] mb-1">5+ migrations to AWS</p>
+                                    <div class="flex flex-wrap gap-1">
+                                        <span class="tech-pill bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded-full text-[8px]">AWS</span>
+                                        <span class="tech-pill bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded-full text-[8px]">Terraform</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Project 2 -->
+                        <div class="project-card bg-white rounded-lg p-3 border border-gray-100 group">
+                            <div class="flex items-start gap-2">
+                                <div class="project-number">02</div>
+                                <div class="flex-1">
+                                    <h3 class="text-xs font-bold text-gray-800 group-hover:text-green-600 transition-colors">Monitoring</h3>
+                                    <p class="text-gray-500 text-[10px] mb-1">15+ Grafana dashboards</p>
+                                    <div class="flex flex-wrap gap-1">
+                                        <span class="tech-pill bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded-full text-[8px]">Grafana</span>
+                                        <span class="tech-pill bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded-full text-[8px]">Prometheus</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Project 3 -->
+                        <div class="project-card bg-white rounded-lg p-3 border border-gray-100 group">
+                            <div class="flex items-start gap-2">
+                                <div class="project-number">03</div>
+                                <div class="flex-1">
+                                    <h3 class="text-xs font-bold text-gray-800 group-hover:text-green-600 transition-colors">CI/CD Excellence</h3>
+                                    <p class="text-gray-500 text-[10px] mb-1">99.9% success rate</p>
+                                    <div class="flex flex-wrap gap-1">
+                                        <span class="tech-pill bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded-full text-[8px]">Jenkins</span>
+                                        <span class="tech-pill bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded-full text-[8px]">Docker</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Project 4 -->
+                        <div class="project-card bg-white rounded-lg p-3 border border-gray-100 group">
+                            <div class="flex items-start gap-2">
+                                <div class="project-number">04</div>
+                                <div class="flex-1">
+                                    <h3 class="text-xs font-bold text-gray-800 group-hover:text-green-600 transition-colors">Security Hardening</h3>
+                                    <p class="text-gray-500 text-[10px] mb-1">30% improved security</p>
+                                    <div class="flex flex-wrap gap-1">
+                                        <span class="tech-pill bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded-full text-[8px]">Security</span>
+                                        <span class="tech-pill bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded-full text-[8px]">AWS</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right: Let's Connect -->
+                <div class="lg:w-2/5">
+                    <div class="mb-4">
+                        <h2 class="text-xl font-bold text-gray-800 mb-1">Let's Connect</h2>
+                        <p class="text-gray-500 text-xs">Follow my journey</p>
+                    </div>
+                    
+                    <!-- Badge Cards - Side by Side -->
+                    <div class="flex gap-3 mb-3">
+                        <!-- LinkedIn Badge Card -->
+                        <a href="https://www.linkedin.com/in/jananisri2001" target="_blank" class="badge-card bg-gray-50 rounded-xl border border-gray-100 overflow-hidden flex-1">
+                            <div class="bg-gradient-to-r from-blue-600 to-blue-700 h-12 relative">
+                                <div class="shimmer-effect absolute inset-0"></div>
+                            </div>
+                            <div class="px-4 pb-5 -mt-6 relative">
+                                <div class="w-14 h-14 rounded-full bg-white p-0.5 mx-auto mb-3 shadow-md">
+                                    <img src="janani.png" alt="Janani Sri" class="w-full h-full rounded-full object-cover"/>
+                                </div>
+                                <div class="text-center mb-3">
+                                    <h3 class="font-bold text-gray-800 text-sm">Janani Sri</h3>
+                                    <p class="text-gray-500 text-xs">Cloud & DevOps</p>
+                                </div>
+                                <div class="flex justify-center">
+                                    <span class="inline-flex items-center gap-1.5 bg-blue-600 text-white px-4 py-1.5 rounded-full text-xs font-medium">
+                                        <i class="fab fa-linkedin-in text-xs"></i> Connect
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <!-- GitHub Badge Card -->
+                        <a href="https://github.com/janani-art" target="_blank" class="badge-card bg-gray-50 rounded-xl border border-gray-100 overflow-hidden flex-1">
+                            <div class="bg-gradient-to-r from-gray-800 to-gray-900 h-12 relative">
+                                <div class="shimmer-effect absolute inset-0"></div>
+                            </div>
+                            <div class="px-4 pb-5 -mt-6 relative">
+                                <div class="w-14 h-14 rounded-full bg-white p-0.5 mx-auto mb-3 shadow-md">
+                                    <div class="w-full h-full rounded-full bg-gray-900 flex items-center justify-center">
+                                        <i class="fab fa-github text-white text-2xl"></i>
+                                    </div>
+                                </div>
+                                <div class="text-center mb-3">
+                                    <h3 class="font-bold text-gray-800 text-sm">janani-art</h3>
+                                    <p class="text-gray-500 text-xs">Open Source</p>
+                                </div>
+                                <div class="flex justify-center">
+                                    <span class="inline-flex items-center gap-1.5 bg-gray-800 text-white px-4 py-1.5 rounded-full text-xs font-medium">
+                                        <i class="fab fa-github text-xs"></i> Follow
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- Email -->
+                    <a href="mailto:jananisrisambantham@gmail.com" class="flex items-center justify-center gap-2 bg-gray-50 px-3 py-2 rounded-xl border border-gray-100 hover:border-green-300 transition-all text-[10px] text-gray-600 hover:text-green-600">
+                        <i class="fas fa-envelope"></i> jananisrisambantham@gmail.com
+                    </a>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - Dark Neon Design -->
+    <footer class="bg-gray-900 py-4 border-t border-green-500/20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-full bg-gradient-to-r from-green-500 to-green-400 flex items-center justify-center">
+                        <i class="fas fa-cloud text-gray-900 text-xs"></i>
+                    </div>
+                    <span class="text-white text-sm font-bold">Janani Sri</span>
+                </div>
+                <div class="flex gap-4">
+                    <a href="https://linkedin.com/in/jananisri2001" target="_blank" class="text-green-400/60 hover:text-green-400 transition"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/janani-art" target="_blank" class="text-green-400/60 hover:text-green-400 transition"><i class="fab fa-github"></i></a>
+                    <a href="mailto:jananisrisambantham@gmail.com" class="text-green-400/60 hover:text-green-400 transition"><i class="fas fa-envelope"></i></a>
+                </div>
+                <span class="text-green-100/40 text-xs">&copy; 2026 Janani Sri. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Typing effect
+        document.addEventListener('DOMContentLoaded', function() {
+            const phrases = [
+                "Janani Sri",
+                "Cloud & DevOps Engineer",
+                "AWS | Kubernetes | CI/CD",
+                "Automation Specialist"
+            ];
+            let currentPhraseIndex = 0;
+            let currentCharIndex = 0;
+            let isDeleting = false;
+            let typingSpeed = 100;
+            function typeText() {
+                const currentPhrase = phrases[currentPhraseIndex];
+                const typingElement = document.getElementById('typing-text');
+                if (isDeleting) {
+                    typingElement.textContent = currentPhrase.substring(0, currentCharIndex - 1);
+                    currentCharIndex--;
+                    typingSpeed = 50;
+                } else {
+                    typingElement.textContent = currentPhrase.substring(0, currentCharIndex + 1);
+                    currentCharIndex++;
+                    typingSpeed = 100;
+                }
+                if (!isDeleting && currentCharIndex === currentPhrase.length) {
+                    isDeleting = true;
+                    typingSpeed = 1500;
+                } else if (isDeleting && currentCharIndex === 0) {
+                    isDeleting = false;
+                    currentPhraseIndex = (currentPhraseIndex + 1) % phrases.length;
+                    typingSpeed = 500;
+                }
+                setTimeout(typeText, typingSpeed);
+            }
+            typeText();
+        });
+    </script>
+</body>
+</html>
